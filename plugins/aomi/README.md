@@ -125,4 +125,4 @@ Aomi Labs builds native harness around blockchains functioning like Claude Code 
   - [@aomi-labs/react](https://www.npmjs.com/package/@aomi-labs/react)
   - [aomi-sdk](https://crates.io/crates/aomi-sdk)
 
-The bundle includes Agent and Pipeline MCP servers. Complete OAuth separately for each exact resource; see [connection guidance](skills/transact/SKILL.md#hosted-mcp).
+The bundle connects to the Aomi MCP server. For public discovery and account sign-in, see [connection guidance](skills/transact/SKILL.md#hosted-mcp).

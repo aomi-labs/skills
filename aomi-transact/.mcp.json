@@ -1,12 +1,8 @@
 {
   "mcpServers": {
-    "aomi-agent": {
+    "aomi": {
       "type": "http",
       "url": "https://mcp.aomi.dev/"
-    },
-    "aomi-pipeline": {
-      "type": "http",
-      "url": "https://mcp.aomi.dev/pipeline"
     }
   }
 }
