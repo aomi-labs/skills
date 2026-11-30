@@ -12,14 +12,11 @@ Use these fields for every listing update, regardless of description length:
 
 - Website/docs: `https://aomi.dev`
 - Chat and sign-in: `https://aomi.chat`
-- Agent MCP: `https://mcp.aomi.dev/`
-- Pipeline MCP: `https://mcp.aomi.dev/pipeline`
+- Aomi MCP: `https://mcp.aomi.dev/`
 - CLI installation: `npm install -g @aomi-labs/cli@latest`
-- Transaction skill/plugin version: `0.14.2`; build skill: `0.1.1`
+- Transaction skill/plugin version: `0.15.0`; build skill: `0.1.1`
 
-The plugin includes remote MCP servers through `.mcp.json`. Do not describe it
-as CLI-only or say it has no MCP server. Each resource needs its own OAuth grant;
-existing connections to the retired origin need a new URL and authorization.
+The plugin includes one remote MCP server through `.mcp.json`. Public tools support anonymous discovery and account tools request sign-in.
 The CLI's current transaction flow reviews a Commit artifact and simulation
 results before explicit authorization to sign or submit. Do not imply that
 installing a skill grants permission to trade.

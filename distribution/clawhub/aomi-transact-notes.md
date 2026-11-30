@@ -7,8 +7,8 @@ clawhub login
 clawhub skill publish ./plugins/aomi/skills/transact \
   --slug aomi-transact \
   --name "Aomi Transact" \
-  --version 0.14.2 \
-  --changelog "Use the dedicated Agent and Pipeline MCP URLs." \
+  --version 0.15.0 \
+  --changelog "Use the unified Aomi MCP URL." \
   --tags latest \
   --source-repo aomi-labs/skills \
   --source-ref main \
@@ -27,12 +27,10 @@ the user's signer.
 
 Website: https://aomi.dev
 Chat and sign-in: https://aomi.chat
-Agent MCP: https://mcp.aomi.dev/
-Pipeline MCP: https://mcp.aomi.dev/pipeline
+Aomi MCP: https://mcp.aomi.dev/
 CLI: npm install -g @aomi-labs/cli@latest
 CLI production configuration: aomi config set-backend https://aomi.chat
 
-The two MCP resources require separate OAuth authorization. Existing connections
-to the retired origin must change URL and authorize again. Review the returned
+Use the root MCP URL for discovery and sign in for account tools. Review the returned
 Commit and simulation results before an explicitly authorized signing/submission
 step. The TypeScript SDK is @aomi-labs/client; it is not the CLI package.

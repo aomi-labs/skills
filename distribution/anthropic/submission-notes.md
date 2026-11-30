@@ -13,7 +13,7 @@ Reference: https://claude.com/docs/directory/publish
 ## Source fields
 
 - Repository: https://github.com/aomi-labs/skills
-- Existing transaction plugin path: aomi-transact (version 0.14.2)
+- Existing transaction plugin path: aomi-transact (version 0.15.0)
 - Existing build plugin path: aomi-build (version 0.1.1)
 - Combined bundle path, if migrating to a combined listing: plugins/aomi
 - Author: Aomi Labs
@@ -32,12 +32,10 @@ to the user's signer. The build skill scaffolds Rust integrations from API specs
 
 Website: https://aomi.dev
 Chat and sign-in: https://aomi.chat
-Agent MCP: https://mcp.aomi.dev/
-Pipeline MCP: https://mcp.aomi.dev/pipeline
+Aomi MCP: https://mcp.aomi.dev/
 CLI: npm install -g @aomi-labs/cli@latest
 CLI production configuration: aomi config set-backend https://aomi.chat
 
-The two MCP resources require separate OAuth authorization. Existing connections
-to the retired origin must change URL and authorize again. Review the returned
+Use the root MCP URL for discovery and sign in for account tools. Review the returned
 Commit and simulation results before an explicitly authorized signing/submission
 step. The TypeScript SDK is @aomi-labs/client; it is not the CLI package.
