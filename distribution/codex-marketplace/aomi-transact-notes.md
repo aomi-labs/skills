@@ -12,8 +12,8 @@ Edit the existing listing through the owning publisher account.
 
 Use Aomi through the CLI or hosted Agent and Pipeline MCP servers to prepare
 EVM transactions, review Commit artifacts and simulations, and execute with
-explicit user authorization. The Aomi bundle also includes aomi-build for
-scaffolding Rust integrations from API specifications.
+explicit user authorization. The Aomi bundle also includes package-builder for
+creating and testing SDK 8 packages and agents.
 
 ## Connection details
 

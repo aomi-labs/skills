@@ -1,7 +1,7 @@
 # Aomi distribution
 
 The canonical plugin is `plugins/aomi`, with transaction skill/plugin version
-`0.14.2` and build skill `0.1.1`. Install the CLI separately with
+`0.14.2` and SDK 8 package-builder source `0.2.0`. Install the CLI separately with
 `npm install -g @aomi-labs/cli@latest`. `@aomi-labs/client` is the TypeScript SDK.
 
 ## Public URLs

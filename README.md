@@ -6,19 +6,19 @@
 
 ## What are Aomi Skills?
 
-Aomi Skills are drop-in Agent Skills that let any Agent Skills–compatible AI tool — Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others — interact with Aomi, open-source AI infrastructure for automating crypto. The `aomi-build` skill scaffolds new Aomi apps and plugins from API specs and SDK docs. The `aomi-transact` skill drives the Aomi CLI through natural language — querying prices and balances, simulating transactions, and signing and broadcasting on-chain swaps and transfers.
+Aomi Skills are drop-in Agent Skills that let any Agent Skills–compatible AI tool — Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others — interact with Aomi, open-source AI infrastructure for automating crypto. The `package-builder` skill builds and tests SDK 8 packages and agents with the npm `aomi build` CLI. The `aomi-transact` skill drives the Aomi CLI through natural language — querying prices and balances, simulating transactions, and signing and broadcasting on-chain swaps and transfers.
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
-| [aomi-build](aomi-build/SKILL.md) | Build Aomi apps and plugins from APIs, specs, SDK docs, runtime interfaces, and product requirements |
+| [package-builder](package-builder/SKILL.md) | Build packages, run fixtures and release agents extending `aomi/main` |
 | [aomi-transact](aomi-transact/SKILL.md) | Build and execute EVM transactions through a conversational AI agent via the `aomi` CLI |
 
 ## Use Cases
 
 - **Automate transactions from your AI coding assistant** — ask Claude Code, Cursor, or Gemini CLI to swap, send, stake, or sign EIP-712 payloads via the `aomi` CLI.
-- **Scaffold new Aomi plugins from an API spec** — point `aomi-build` at an OpenAPI spec, REST endpoint, or SDK docs and it generates a working Aomi SDK crate (`lib.rs`, `client.rs`, `tool.rs`).
+- **Add a protocol to Aomi** — use `package-builder` to import an ABI or IDL, add a tool and test it against recorded fixtures.
 - **Explore on-chain state without a dashboard** — query balances, prices, routes, and quotes right from your AI assistant.
 - **Orchestrate multi-step DeFi flows with batch simulation** — simulate approve → swap or bridge → settle sequences before signing, catching reverts before they cost gas.
 
@@ -38,9 +38,11 @@ Add this repo as a Codex plugin marketplace, then install the `aomi` bundle:
 codex plugin marketplace add aomi-labs/skills
 ```
 
-The `aomi` plugin (skills: `aomi-transact`, `aomi-build`) is defined by [`.codex-plugin/plugin.json`](plugins/aomi/.codex-plugin/plugin.json) and exposed through [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+The `aomi` plugin (skills: `aomi-transact`, `package-builder`) is defined by [`.codex-plugin/plugin.json`](plugins/aomi/.codex-plugin/plugin.json) and exposed through [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
 
 ## Prerequisites
+
+For package-builder, use the SDK 8 toolchain described in its [setup instructions](package-builder/SKILL.md#start-a-project).
 
 The transaction skill targets the standalone `@aomi-labs/cli` Commit interface.
 Before installing or upgrading, follow its [availability and capability gate](aomi-transact/references/commands.md#availability).
@@ -85,7 +87,7 @@ The skill is scanned by four independent tools — [Cisco AI Defense skill-scann
 Any Agent Skills–compatible tool: Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others. Install once with `npx skills add aomi-labs/skills` and the skills become available in whichever tool you're using.
 
 **Do I need an Aomi account or API key?**
-For the default app and most public data queries, no. For non-default apps and private flows, you'll need an `AOMI_API_KEY` — pass it with `--api-key` or set it as an environment variable. Provider-specific credentials (e.g., exchange keys, bundler keys) can be injected per-session via `aomi secret add`.
+You can scaffold packages and run fixtures locally. Registry lookups use your signed-in account. Publishing packages or agents requires a builder key for your publisher.
 
 **How is this different from an MCP server?**
 Agent Skills are lightweight instructions and tool references that live inside your AI tool's context. MCP servers are long-running external processes exposing a protocol. The `aomi-transact` skill drives the `aomi` CLI — each command starts, runs, and exits — so there's no server to manage. You can use Aomi Skills alongside MCP servers; they don't conflict.

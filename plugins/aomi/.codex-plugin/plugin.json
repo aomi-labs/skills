@@ -1,7 +1,7 @@
 {
   "name": "aomi",
   "version": "0.14.2",
-  "description": "Aomi for AI agents \u2014 drive the Aomi CLI from natural-language prompts (chat, simulate, sign on-chain transactions with account-abstraction-aware execution) and scaffold new Aomi apps from API specs. Bundle ships two skills: aomi-transact (run on-chain across 40+ DeFi/perps/CEX/social apps on EVM mainnets and L2s) and aomi-build (scaffold Rust SDK crates from OpenAPI/Swagger specs).",
+  "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
   "skills": "./skills/",
   "author": {
     "name": "Aomi Labs",
@@ -30,8 +30,8 @@
   ],
   "interface": {
     "display_name": "Aomi",
-    "short_description": "Drive the Aomi CLI from natural-language prompts and scaffold Aomi apps from API specs.",
-    "default_prompt": "Use $aomi to chat with the Aomi agent, simulate, and sign on-chain transactions; or scaffold new Aomi apps from API specs."
+    "short_description": "Use Aomi transactions and build SDK 8 packages.",
+    "default_prompt": "Use Aomi to review a transaction or build and test an SDK 8 package."
   },
   "mcpServers": "./.mcp.json"
 }

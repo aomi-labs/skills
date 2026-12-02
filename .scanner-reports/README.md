@@ -22,15 +22,17 @@ See [`aomi-transact/SECURITY.md`](../aomi-transact/SECURITY.md) for the per-find
 | [NMitchem/SkillScan](https://github.com/NMitchem/SkillScan) | **PASS** (Risk 0.0/10, 0 findings) | [`aomi-build/skillscan.txt`](aomi-build/skillscan.txt), [`aomi-build/skillscan.json`](aomi-build/skillscan.json), [`aomi-build/skillscan.sarif`](aomi-build/skillscan.sarif) |
 | [Snyk agent-scan](https://github.com/snyk/agent-scan) | **Pending** — requires `SNYK_TOKEN` | — |
 
-See [`aomi-build/SECURITY.md`](../aomi-build/SECURITY.md) for the OWASP AST01–AST10 walkthrough.
+These are historical scans of the SDK 3–7 skill. Current CI scans [package-builder](../package-builder/SECURITY.md).
 
 ## Reproducing the scans
 
-All scanners except Snyk run free, offline, and without API keys. Substitute `aomi-transact` ↔ `aomi-build` in the commands below depending on which skill you're scanning; report outputs go under `.scanner-reports/<skill>/` for `aomi-build` (top-level for `aomi-transact`).
+All scanners except Snyk run free, offline, and without API keys. Substitute `aomi-transact` ↔ `package-builder` in the commands below depending on which skill you're scanning; report outputs go under `.scanner-reports/<skill>/` for `package-builder` (top-level for `aomi-transact`).
 
 ```bash
-SKILL=aomi-build   # or aomi-transact
-OUT=.scanner-reports/$([ "$SKILL" = "aomi-transact" ] && echo "" || echo "aomi-build/")
+SKILL=package-builder   # or aomi-transact
+OUT=.scanner-reports/$([ "$SKILL" = "aomi-transact" ] && echo "" || echo "$SKILL/")
+
+mkdir -p "$OUT"
 
 # Cisco — offline analyzers only
 python3 -m venv /tmp/sscan && source /tmp/sscan/bin/activate
@@ -59,6 +61,6 @@ pipx install snyk-agent-scan
 SNYK_TOKEN=... snyk-agent-scan --skills ./$SKILL/SKILL.md
 ```
 
-The CI workflow at [`.github/workflows/skill-audit.yml`](../.github/workflows/skill-audit.yml) runs Cisco + pors on **both** `aomi-transact` and `aomi-build` on every PR and uploads SARIF to the GitHub Security tab.
+The CI workflow at [`.github/workflows/skill-audit.yml`](../.github/workflows/skill-audit.yml) runs Cisco + pors on **both** `aomi-transact` and `package-builder` on every PR and uploads SARIF to the GitHub Security tab.
 
 **Last refresh:** 2026-05-07.

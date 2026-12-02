@@ -1,11 +1,11 @@
 # Contract Addresses
 
 > **Last verified:** August 2026 against @aomi-labs/client v0.4.2. Addresses below come from April 2026 mainnet + L2 captures.
-> **Verification:** `cast code <address> --rpc-url $RPC_URL` for AA stack contracts; protocol contracts cross-checked against [resources/supported-apps.md](supported-apps.md) entries staged by the agent.
+> **Verification:** `cast code <address> --rpc-url $RPC_URL` for AA stack contracts; protocol contracts cross-checked against the contracts staged by the agent.
 
 The aomi CLI does not deploy its own contracts. The addresses below are the AA-stack and protocol contracts the CLI signs through or commonly stages calls to. They are listed here for grep-ability and to help operators debug a queued transaction's `to:` field.
 
-For per-chain protocol addresses (Aave on Arbitrum, Uniswap on Polygon, etc.), the agent picks them at request time from the active app's registry. Run `aomi app list` to see which apps are loaded.
+For per-chain protocol addresses (Aave on Arbitrum, Uniswap on Polygon, etc.), the agent picks them at request time from the active package. Use [package discovery](../references/packages.md) to inspect its capabilities.
 
 ## EIP-7702 Delegation Contract
 
@@ -29,7 +29,7 @@ EntryPoint v0.6 (`0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789`) is still deployed
 
 ## Commonly Staged Protocol Contracts (Ethereum mainnet)
 
-These are the contracts the agent most often stages calls to in the [examples/](../examples/) walkthroughs. Not exhaustive — the agent has registries for 25+ apps; this table is a sample.
+These are the contracts the agent most often stages calls to in the [examples/](../examples/) walkthroughs. This table is a sample.
 
 ### DEX
 
@@ -80,7 +80,7 @@ These are the contracts the agent most often stages calls to in the [examples/](
 
 ## L2 Equivalents (sample)
 
-The Aave V3 Pool, for example, is deployed at different addresses per chain. The agent resolves these at request time from the app's registry — these are listed for reference only.
+The Aave V3 Pool, for example, is deployed at different addresses per chain. The agent resolves these at request time from the package's onchain facts — these are listed for reference only.
 
 | Contract | Arbitrum | Optimism | Base | Polygon |
 |----------|----------|----------|------|---------|

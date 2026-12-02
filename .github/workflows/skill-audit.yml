@@ -44,9 +44,9 @@ jobs:
           skill-audit ./aomi-transact/ \
             --format sarif -o results-transact.sarif || true
 
-      - name: Audit aomi-build (SARIF, non-blocking)
+      - name: Audit package-builder (SARIF, non-blocking)
         run: |
-          skill-audit ./aomi-build/ \
+          skill-audit ./package-builder/ \
             --format sarif -o results-build.sarif || true
 
       - name: Upload aomi-transact SARIF
@@ -57,7 +57,7 @@ jobs:
           sarif_file: results-transact.sarif
           category: skill-audit-transact
 
-      - name: Upload aomi-build SARIF
+      - name: Upload package-builder SARIF
         if: always() && hashFiles('results-build.sarif') != ''
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@v3
@@ -70,8 +70,8 @@ jobs:
         # do NOT add --strict; that would also fail on warnings.
         run: skill-audit ./aomi-transact/
 
-      - name: Fail on critical findings (aomi-build)
-        run: skill-audit ./aomi-build/
+      - name: Fail on critical findings (package-builder)
+        run: skill-audit ./package-builder/
 
   cisco-skill-scanner:
     runs-on: ubuntu-latest
@@ -96,13 +96,13 @@ jobs:
             --format sarif \
             --output cisco-transact.sarif
 
-      - name: Scan aomi-build (offline analyzers only)
+      - name: Scan package-builder (offline analyzers only)
         run: |
-          skill-scanner scan ./aomi-build \
+          skill-scanner scan ./package-builder \
             --use-behavioral --lenient \
             --format markdown --detailed \
             --output cisco-build.md
-          skill-scanner scan ./aomi-build \
+          skill-scanner scan ./package-builder \
             --use-behavioral --lenient \
             --format sarif \
             --output cisco-build.sarif
@@ -114,7 +114,7 @@ jobs:
           sarif_file: cisco-transact.sarif
           category: cisco-ai-skill-scanner-transact
 
-      - name: Upload Cisco SARIF (aomi-build)
+      - name: Upload Cisco SARIF (package-builder)
         if: always()
         uses: github/codeql-action/upload-sarif@v3
         with:

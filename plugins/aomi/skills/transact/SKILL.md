@@ -105,8 +105,7 @@ and recovery, read [gotchas.md](references/gotchas.md) and
 - **Funding, execution and secret ingestion:** [workflows.md](references/workflows.md).
 - **Direct payment or bridge walkthrough:** [examples.md](references/examples.md).
 - **Protocol field/recipient warnings:** [drain-vectors.md](references/drain-vectors.md).
-- **App discovery and prompt examples:** [apps.md](references/apps.md); runtime
-  capabilities and this procedure take precedence over historical app examples.
+- **Package discovery for SDK 8 agents:** [packages.md](references/packages.md).
 
 Source: https://github.com/aomi-labs/skills/tree/main/aomi-transact
 

@@ -11,13 +11,21 @@ TEMPLATE = ROOT / "aomi-transact/templates/aomi-workflow.sh"
 
 class TransactWorkflow(unittest.TestCase):
     def test_plugin_contains_exact_canonical_skill(self):
-        canonical = ROOT / "aomi-transact"
-        mirror = ROOT / "plugins/aomi/skills/transact"
-        source_files = {p.relative_to(canonical) for p in canonical.rglob("*") if p.is_file() and not any(part.startswith(".") for part in p.relative_to(canonical).parts)}
-        mirror_files = {p.relative_to(mirror) for p in mirror.rglob("*") if p.is_file() and not any(part.startswith(".") for part in p.relative_to(mirror).parts)}
-        self.assertEqual(source_files, mirror_files)
-        for path in source_files:
-            self.assertEqual((canonical / path).read_bytes(), (mirror / path).read_bytes(), str(path))
+        def visible_files(directory):
+            return {
+                path.relative_to(directory)
+                for path in directory.rglob("*")
+                if path.is_file() and not any(part.startswith(".") for part in path.relative_to(directory).parts)
+            }
+
+        for name, folder in (("aomi-transact", "transact"), ("package-builder", "package-builder")):
+            with self.subTest(skill=name):
+                canonical = ROOT / name
+                mirror = ROOT / "plugins/aomi/skills" / folder
+                paths = visible_files(canonical)
+                self.assertEqual(paths, visible_files(mirror))
+                for path in paths:
+                    self.assertEqual((canonical / path).read_bytes(), (mirror / path).read_bytes(), str(path))
 
     def run_helper(self, script, missing="", chain="1"):
         with tempfile.TemporaryDirectory() as directory:
