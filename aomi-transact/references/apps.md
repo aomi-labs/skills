@@ -52,7 +52,7 @@ All apps share a common base toolset (`send_transaction_to_wallet`, `encode_and_
 
 When a "Credentials" entry says *Exchange credentials*, *Provider token*, or *SDK token*, ask the user to configure that app's credentials in their own terminal (or — only if they explicitly ask — run `aomi secret add` with the value they supply).
 
-To build a new app from an API spec or SDK, use the companion skill **aomi-build**.
+To add a protocol or API to Aomi, build a package: use [`package-builder`](https://github.com/aomi-labs/aomi-sdk/tree/main/.agents/skills/package-builder) (aomi-labs/aomi-sdk) with the `aomi build` CLI (`@aomi-labs/cli@2.0.1`). The `aomi-build` skill here only points to it.
 
 ## Usage Examples
 

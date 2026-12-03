@@ -6,19 +6,19 @@
 
 ## What are Aomi Skills?
 
-Aomi Skills are drop-in Agent Skills that let any Agent Skills–compatible AI tool — Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others — interact with Aomi, open-source AI infrastructure for automating crypto. The `aomi-build` skill scaffolds new Aomi apps and plugins from API specs and SDK docs. The `aomi-transact` skill drives the Aomi CLI through natural language — querying prices and balances, simulating transactions, and signing and broadcasting on-chain swaps and transfers.
+Aomi Skills are drop-in Agent Skills that let any Agent Skills–compatible AI tool — Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others — interact with Aomi, open-source AI infrastructure for automating crypto. The `aomi-build` skill points builders at [`package-builder`](https://github.com/aomi-labs/aomi-sdk/tree/main/.agents/skills/package-builder), the skill in aomi-labs/aomi-sdk that builds, tests and publishes Aomi packages and agents with the `aomi build` CLI. The `aomi-transact` skill drives the Aomi CLI through natural language — querying prices and balances, simulating transactions, and signing and broadcasting on-chain swaps and transfers.
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
-| [aomi-build](aomi-build/SKILL.md) | Build Aomi apps and plugins from APIs, specs, SDK docs, runtime interfaces, and product requirements |
+| [aomi-build](aomi-build/SKILL.md) | Pointer to [`package-builder`](https://github.com/aomi-labs/aomi-sdk/tree/main/.agents/skills/package-builder) (aomi-labs/aomi-sdk): build, test and publish Aomi packages and agents with the `aomi build` CLI |
 | [aomi-transact](aomi-transact/SKILL.md) | Build and execute EVM transactions through a conversational AI agent via the `aomi` CLI |
 
 ## Use Cases
 
 - **Automate transactions from your AI coding assistant** — ask Claude Code, Cursor, or Gemini CLI to swap, send, stake, or sign EIP-712 payloads via the `aomi` CLI.
-- **Scaffold new Aomi plugins from an API spec** — point `aomi-build` at an OpenAPI spec, REST endpoint, or SDK docs and it generates a working Aomi SDK crate (`lib.rs`, `client.rs`, `tool.rs`).
+- **Build an Aomi package from a protocol or API** — [`package-builder`](https://github.com/aomi-labs/aomi-sdk/tree/main/.agents/skills/package-builder) walks your agent through `aomi build init`, `onchain add`, `tool add`, `doctor`, `test` and `publish`. A package is an aomi-sdk 8 WebAssembly component or text-only; install it with `npx skills add aomi-labs/aomi-sdk --skill package-builder`.
 - **Explore on-chain state without a dashboard** — query balances, prices, routes, and quotes right from your AI assistant.
 - **Orchestrate multi-step DeFi flows with batch simulation** — simulate approve → swap or bridge → settle sequences before signing, catching reverts before they cost gas.
 

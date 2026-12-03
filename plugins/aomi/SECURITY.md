@@ -9,7 +9,7 @@ The `aomi` plugin bundle ships two skills with materially different risk profile
 | Skill | Risk tier | Sandbox | Network surface | Shell surface |
 |-------|-----------|---------|-----------------|---------------|
 | [`aomi-transact`](skills/transact/SKILL.md) | **L2** (signs/broadcasts) | Forked-chain simulation gate before every signing | `aomi.chat` only (allowlist) | `aomi`, `npx @aomi-labs/cli@0.1.2` |
-| [`aomi-build`](skills/build/SKILL.md) | **L1** (low — scaffolds code, no runtime side effects) | n/a (no execution; output is source code for the user to review) | none (offline) | `cargo`, `git` |
+| [`aomi-build`](skills/build/SKILL.md) | **L1** (low — pointer to `package-builder`; the loop writes project files, no funds) | `aomi build test` runs fixtures in the local sandbox | `aomi.build` only, via `aomi build publish` with the user's builder key | `aomi`, `cargo`, `rustup` |
 
 Both skills have full per-control walkthroughs against AST01–AST10 in their respective SECURITY.md files in this repo:
 
