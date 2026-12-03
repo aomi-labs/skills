@@ -12,7 +12,7 @@ permissions:
   network:
     allow: [aomi.chat, aomi.build]
     deny: "*"
-  shell: [aomi, cargo]
+  shell: [aomi, aomi-build-core, cargo]
   tools: []
 metadata:
   author: aomi-labs
@@ -49,7 +49,9 @@ Inside a package, `onchain add`, `tool add` and `gen` can infer its name.
 
 ## Describe the package and add tools
 
-In `packages/lend/aomi.toml`, keep `[package] world = 1`. Use lowercase
+In `packages/lend/aomi.toml`, set `[package] version` (bump it for every
+publish) and `engine = "^1.1"` (titles and names need 1.1; `world = 1` is
+the old spelling and no longer packs). Use lowercase
 letters, digits and hyphens for package names. Start the description with
 a verb and name the chains. Set `chains` or supply chain words in onchain
 addresses, and choose `tags` from the generated schema. In the listed
@@ -91,6 +93,78 @@ Declare the transaction or signature capabilities a tool returns. The Solana
 example declares `[capabilities] transactions = ["svm"]` for its
 `Outcome::stage(...).tx(...)`. Use `.then(...)` for a follow-up.
 Doctor checks manifests and reports stale generated files without building.
+
+## Titles, names and tokens
+
+Every call the agent makes is a row in the trace (icon, title, chips) and
+every transaction a review card. Aomi's own templates cover its built-in
+tools; your package titles everything else, else the row shows a model
+topic (reads only) or the package and function. Rules: the docs page
+`build/packages/display` and `CONTRACT.md` §17 in aomi-sdk. Checklist for
+each manifest:
+
+1. `engine = "^1.1"`. Long contract or token lists go in
+   `[package] onchain = "onchain.toml"` (same schema; a label in both
+   files is refused).
+2. Name every contract: `name = "Aave V3 Pool"` (at most 32 characters).
+   One label per address per chain. Solana markets or states the agent
+   reads without an IDL: `account = true` with `name`.
+3. Title every write, every read a skill names (EVM view functions,
+   Solana IDL account types) and every model tool:
+   `[onchain.<label>.title] supply = "Supply {amount} {asset}"`,
+   `getReserveData = "Check {asset} reserve"`, `Reserve = "Check lending reserve"`,
+   `[tools.<name>] title = "Quote {from_token} for {to_token}"`.
+   One line, starts with a letter or digit, at most 48 wide with each
+   placeholder counted as 6 (`Swap {amountIn} {tokenIn} for {tokenOut}` is 29).
+4. Placeholders name **inputs** (arguments by name, `{0}` by position,
+   `{params.loanToken}` members, Solana accounts) or **outputs**
+   (`{result.<out>}`: reads, account types and data tools only; never
+   writes or tools with `writes = true`). `{x.name}` is a vouched token's
+   full name; `{chain}` the call's chain. A title renders only when every
+   value resolves (missing or blank means fallback), so name only values
+   the call always has. Strings, bools, bytes and unbound integers cannot
+   be placeholders.
+5. Addresses resolve: the person's wallet, else a token Aomi vouches for,
+   else a contract a package names, else a short address. The called
+   contract is never a chip; other named contracts become counterparty chips.
+6. Bind integers to tokens in `[onchain.<label>.amounts]`:
+   `amount = "asset"`, `"result.balance" = "asset"`, `amount = "native"`,
+   arrays `"amounts[]" = "coins[]"`, `"swaps[].fromAmount" = "swaps[].sendingAssetId"`,
+   a pool's `tokens = ["dai", "usdc", "usdt"]` with `"amounts[]" = "tokens[]"`
+   or `dx = "tokens[i]"` (order is verified at approval). A binding that
+   applies nowhere is refused.
+7. Do not bind amounts of tokens whose decimals do not give the quantity
+   (Solana Scaled UI Amount or interest-bearing Token-2022 mints, share
+   tokens with a multiplier such as tokenized stocks, or any tool or
+   instruction taking arbitrary mints): title the token only,
+   `Swap {tokenIn} for {tokenOut}`.
+8. Tokens: shared ones (USDC, WETH, SOL, mSOL, …) are `token = "aomi/tokens"`
+   (the address must be in Aomi's `aomi/tokens` registry; ask Aomi to add a
+   missing one, never copy it as your own). Tokens your protocol issues
+   (aTokens, shares, receipts, governance) are
+   `token = { symbol, name, decimals, icon, underlying }`: ASCII symbol
+   of 1 to 16 `[A-Za-z0-9._+$-]`, name at most 40, never at a registry
+   address or reading like a registry ticker, name or native coin. An entry
+   with only `name` is a named contract, not a ticker.
+9. Tools: type the fields a title names with `#[aomi(chain)]`,
+   `#[aomi(token)]` (or `token = "<chain field>"`),
+   `#[aomi(amount = "<token field>")]` (whole tokens),
+   `#[aomi(amount_raw = "<token field>")]` (base units) or `#[aomi(wallet)]`
+   under `#[aomi_sdk::fields]`, top-level fields only. Amounts are strings
+   or integers, never floats. `{result.<field>}` needs `Tool::result_schema`.
+   Two chain fields: each token names its chain; no `{chain}`, wallet or
+   native amount. `group = "<arg>"` folds calls differing only in that arg.
+10. Icons (package, contract, token, tool): square monochrome SVG,
+    static shapes only (no animation, filter, text or script; `mask` and
+    `clip-path` only `url(#id)`), a faithful mark not an invented glyph,
+    token icons at most 8 KB, others 32 KB. Unsure: leave `icon` out.
+11. Verification covers the contract and token entries, names and icon
+    bytes; changing an icon needs approval again.
+
+Done when `aomi build doctor` shows no `no title:` warning and
+`aomi-build-core check <package> --tokens <aomi/tokens folder or bundle>`
+(the binary bundled with the CLI; `--tokens` is required with token
+entries) prints `untitled: []`.
 
 ## Run the same fixtures twice
 
