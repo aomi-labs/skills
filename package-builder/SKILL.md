@@ -12,7 +12,7 @@ permissions:
   network:
     allow: [aomi.chat, aomi.build]
     deny: "*"
-  shell: [aomi, aomi-build-core, cargo]
+  shell: [aomi, cargo]
   tools: []
 metadata:
   author: aomi-labs
@@ -50,8 +50,8 @@ Inside a package, `onchain add`, `tool add` and `gen` can infer its name.
 ## Describe the package and add tools
 
 In `packages/lend/aomi.toml`, set `[package] version` (bump it for every
-publish) and `engine = "^1.1"` (titles and names need 1.1; `world = 1` is
-the old spelling and no longer packs). Use lowercase
+publish) and `engine = "^1.1"` (the display syntax below needs 1.1;
+`world = 1` is the old spelling and no longer packs). Use lowercase
 letters, digits and hyphens for package names. Start the description with
 a verb and name the chains. Set `chains` or supply chain words in onchain
 addresses, and choose `tags` from the generated schema. In the listed
@@ -86,6 +86,19 @@ aomi build gen --package lend
 aomi build doctor
 ```
 
+aomi-sdk 8 is not on crates.io yet. Replace the `aomi-sdk = "8"` lines
+`tool add` writes in `Cargo.toml` with the reviewed git revision (`"svm"`
+in place of `"evm"` for Solana; neither for a package without onchain
+calls):
+
+```toml
+[dependencies]
+aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "d17cdef371a0bebc3ff3a80cf840d71560fbfdcb", features = ["evm"] }
+
+[dev-dependencies]
+aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "d17cdef371a0bebc3ff3a80cf840d71560fbfdcb", features = ["evm", "testing"] }
+```
+
 Implement the generated `Tool` and keep it in `aomi_sdk::package!(...)`.
 With onchain entries, compile `aomi_sdk::onchain!()` in `src/lib.rs` to
 use the generated descriptor. Run `gen` before compiling a fresh checkout.
@@ -96,15 +109,71 @@ Doctor checks manifests and reports stale generated files without building.
 
 ## Titles, names and tokens
 
-Every call the agent makes is a row in the trace (icon, title, chips) and
-every transaction a review card. Aomi's own templates cover its built-in
-tools; your package titles everything else, else the row shows a model
-topic (reads only) or the package and function. Rules: the docs page
-`build/packages/display` and `CONTRACT.md` §17 in aomi-sdk. Checklist for
-each manifest:
+Every call the agent makes is a row in the trace (icon, title, chips). A
+row's title is Aomi's own template for built-in tools, else your package's
+title, else a fallback. Aomi skips a package title that names a token the
+call does not touch, and an unverified package's tool title never heads a
+write. Fallbacks: `Read <name>` for a read of a named contract, the model's
+topic for another finished read, `Call <name>` for a declared write,
+`Call contract` or `Call program` when the arguments do not decode, and a
+tool's own name (`stage_stake` shows `Stage stake`). A staged transaction's
+review card describes the action it signs: that write's title, or the same
+`Call ...` fallback. A read has no card, and a tool title never heads one.
+Rules: the docs page `build/packages/display` and `CONTRACT.md` §17 in
+aomi-sdk.
 
-1. `engine = "^1.1"`. Long contract or token lists go in
-   `[package] onchain = "onchain.toml"` (same schema; a label in both
+A current manifest, from the solana-stake example (`aomi.toml` of
+`examples/solana-stake/packages/solana-stake`):
+
+```toml
+[package]
+name = "solana-stake"
+display_name = "Stake SOL"
+description = "Liquid staking on Solana with Marinade: SOL to mSOL and back."
+version = "1.0.0"
+engine = "^1.1"
+chains = ["solana"]
+tags = ["staking"]
+skills = [{ id = "solana-stake", path = "skills/solana-stake.md", description = "Stake SOL for mSOL with Marinade, or unstake at once." }]
+
+[capabilities]
+transactions = ["svm"]
+
+[onchain.staking]
+name = "Marinade"
+address = { solana = "MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD" }
+write = ["deposit", "liquid_unstake"]
+
+[onchain.staking.check]
+deposit = { transfer_from = "$wallet", mint_to = { token_owner = "$wallet" } }
+liquid_unstake = { get_msol_from = { token_owner = "$wallet" }, get_msol_from_authority = "$wallet", transfer_sol_to = "$wallet" }
+
+[onchain.staking.title]
+deposit = "Stake {lamports} SOL"
+liquid_unstake = "Unstake {msol_amount} {msol_mint}"
+
+[onchain.staking.amounts]
+lamports = "native"
+msol_amount = "msol_mint"
+
+[onchain.state]
+name = "Marinade state"
+address = { solana = "8szGkuLTAux9XMgZ2vtY39jVSowEcpBfFfD8hXSEqdGC" }
+account = true
+
+[onchain.msol]
+address = { solana = "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So" }
+token = "aomi/tokens"
+
+[tools.stage_stake]
+title = "Check Marinade staking transaction"
+```
+
+Checklist for each manifest:
+
+1. `version` (bump it for every publish) and `engine = "^1.1"`; `chains`
+   or chain words in `[onchain]` addresses. Long contract or token lists go
+   in `[package] onchain = "onchain.toml"` (same schema; a label in both
    files is refused).
 2. Name every contract: `name = "Aave V3 Pool"` (at most 32 characters).
    One label per address per chain. Solana markets or states the agent
@@ -114,6 +183,8 @@ each manifest:
    `[onchain.<label>.title] supply = "Supply {amount} {asset}"`,
    `getReserveData = "Check {asset} reserve"`, `Reserve = "Check lending reserve"`,
    `[tools.<name>] title = "Quote {from_token} for {to_token}"`.
+   An overloaded EVM function is keyed by its quoted full signature, as in
+   `write` and `check`: `"supply(address,uint256,address,uint16)" = "Supply {amount} {asset}"`.
    One line, starts with a letter or digit, at most 48 wide with each
    placeholder counted as 6 (`Swap {amountIn} {tokenIn} for {tokenOut}` is 29).
 4. Placeholders name **inputs** (arguments by name, `{0}` by position,
@@ -122,30 +193,41 @@ each manifest:
    writes or tools with `writes = true`). `{x.name}` is a vouched token's
    full name; `{chain}` the call's chain. A title renders only when every
    value resolves (missing or blank means fallback), so name only values
-   the call always has. Strings, bools, bytes and unbound integers cannot
-   be placeholders.
+   the call always has. Ordinary untyped strings, bools, bytes and unbound
+   integers cannot be placeholders; a tool's string field typed
+   `#[aomi(token)]` or `#[aomi(wallet)]` can (step 9).
 5. Addresses resolve: the person's wallet, else a token Aomi vouches for,
    else a contract a package names, else a short address. The called
    contract is never a chip; other named contracts become counterparty chips.
-6. Bind integers to tokens in `[onchain.<label>.amounts]`:
+6. Bind unsigned integers to tokens in `[onchain.<label>.amounts]`:
    `amount = "asset"`, `"result.balance" = "asset"`, `amount = "native"`,
    arrays `"amounts[]" = "coins[]"`, `"swaps[].fromAmount" = "swaps[].sendingAssetId"`,
    a pool's `tokens = ["dai", "usdc", "usdt"]` with `"amounts[]" = "tokens[]"`
-   or `dx = "tokens[i]"` (order is verified at approval). A binding that
-   applies nowhere is refused.
+   or `dx = "tokens[i]"`. A signed integer is never an amount; the index
+   `i` may be signed and must not sit inside an array. Fixed-length arrays
+   (and the `tokens` list) pair only when equally long. `tokens[]` means
+   the list only when no top-level input, account or output is named
+   `tokens`. An operator checks the list's order against the pool at
+   approval; the automated checks cover token deployments and decimals. A
+   binding that applies nowhere is refused.
 7. Do not bind amounts of tokens whose decimals do not give the quantity
    (Solana Scaled UI Amount or interest-bearing Token-2022 mints, share
    tokens with a multiplier such as tokenized stocks, or any tool or
    instruction taking arbitrary mints): title the token only,
    `Swap {tokenIn} for {tokenOut}`.
-8. Tokens: shared ones (USDC, WETH, SOL, mSOL, …) are `token = "aomi/tokens"`
-   (the address must be in Aomi's `aomi/tokens` registry; ask Aomi to add a
-   missing one, never copy it as your own). Tokens your protocol issues
+8. Tokens: shared ones (USDC, WETH, WSOL, mSOL, ...) are
+   `token = "aomi/tokens"`. The address must be in the live verified
+   `aomi/tokens` release; ask Aomi to add a missing one, never copy it as
+   your own. Native SOL is no mint: bind SOL amounts as `amount = "native"`.
+   Always reference a registry token. The validator also accepts an owned
+   row at a registry address when its symbol, name and decimals equal the
+   registry's exactly, but that gains nothing. Tokens your protocol issues
    (aTokens, shares, receipts, governance) are
    `token = { symbol, name, decimals, icon, underlying }`: ASCII symbol
-   of 1 to 16 `[A-Za-z0-9._+$-]`, name at most 40, never at a registry
-   address or reading like a registry ticker, name or native coin. An entry
-   with only `name` is a named contract, not a ticker.
+   of 1 to 16 `[A-Za-z0-9._+$-]`, name at most 40, decimals 0 to 36 (one
+   number or one per chain), `icon` and `underlying` optional; never
+   reading like a registry ticker, name or native coin. An entry with only
+   `name` is a named contract, not a ticker.
 9. Tools: type the fields a title names with `#[aomi(chain)]`,
    `#[aomi(token)]` (or `token = "<chain field>"`),
    `#[aomi(amount = "<token field>")]` (whole tokens),
@@ -153,18 +235,36 @@ each manifest:
    under `#[aomi_sdk::fields]`, top-level fields only. Amounts are strings
    or integers, never floats. `{result.<field>}` needs `Tool::result_schema`.
    Two chain fields: each token names its chain; no `{chain}`, wallet or
-   native amount. `group = "<arg>"` folds calls differing only in that arg.
+   native amount. `group = "<arg>"` folds reads only: three or more
+   successful calls in one burst that differ only in that arg. Trace rows
+   show the package icon even when a tool declares `icon`.
 10. Icons (package, contract, token, tool): square monochrome SVG,
     static shapes only (no animation, filter, text or script; `mask` and
     `clip-path` only `url(#id)`), a faithful mark not an invented glyph,
     token icons at most 8 KB, others 32 KB. Unsure: leave `icon` out.
-11. Verification covers the contract and token entries, names and icon
-    bytes; changing an icon needs approval again.
+11. Verification covers the contract and token entries, names, the
+    `tokens` order and the bytes of icons a contract or owned-token entry
+    references; changing one of those icon files needs approval again.
 
-Done when `aomi build doctor` shows no `no title:` warning and
-`aomi-build-core check <package> --tokens <aomi/tokens folder or bundle>`
-(the binary bundled with the CLI; `--tokens` is required with token
-entries) prints `untitled: []`.
+Token entries are checked against the live verified `aomi/tokens` release.
+`aomi build check`, `pack`, `test` and `publish` fetch it from Build
+(`GET /api/build/tokens`) once per run with the builder key
+(`AOMI_BUILDER_KEY` or `--key-file <path>`). Offline, pass
+`--tokens <aomi/tokens bundle or folder>`. A package without token entries
+fetches nothing. With no live release, Build answers `no_token_registry`.
+
+Done when both hold:
+
+- `aomi build doctor` shows no `no title:` warning. It does not build, so
+  it cannot see Rust tools.
+- `aomi build pack --package <name> --out dist` prints `Titles  all titled`.
+  It checks the compiled component, so every model tool counts. Otherwise
+  it prints `Titles  no title: ...` with each gap; as JSON,
+  `aomi build check dist/<name>.tar --json` lists them in `untitled`.
+
+`check`, `pack` and `publish` print the `Titles` line; `test` does not.
+`aomi build check <folder>` suits a text-only package. A Rust folder needs
+`--wasm <component>`, or it is refused (`component_missing`).
 
 ## Run the same fixtures twice
 
@@ -195,14 +295,18 @@ aomi build test --root examples/evm-lend
 aomi build test --root examples/solana-stake --case stake-ready
 ```
 
+The solana-stake package has an `aomi/tokens` entry (mSOL), so its test
+fetches the registry: set `AOMI_BUILDER_KEY` or pass `--key-file <path>`,
+or run offline with `--tokens <aomi/tokens bundle or folder>`.
+
 The CLI builds, packs and checks the package, then runs the selected cases in the sandbox.
 An unexpected host request or unused recorded reply fails the case. Read the
 per-transaction checks and any legs marked `host`, which need checks at
 publish or staging time. Run `aomi build test` from your own project root for
 the full suite. Use `aomi build pack --out dist` to keep checked bundles locally.
 
-- [evm-lend](https://github.com/aomi-labs/aomi-sdk/tree/6a5c4a266ac11063b3d24e39405cf42fdbac5597/examples/evm-lend) reads an Aave position on Base using a recorded RPC reply and checks supply and withdrawal recipients.
-- [solana-stake](https://github.com/aomi-labs/aomi-sdk/tree/6a5c4a266ac11063b3d24e39405cf42fdbac5597/examples/solana-stake) checks the fee payer and programs in an unsigned staking transaction, then stages Marinade instructions.
+- [evm-lend](https://github.com/aomi-labs/aomi-sdk/tree/d17cdef371a0bebc3ff3a80cf840d71560fbfdcb/examples/evm-lend) reads an Aave position on Base using a recorded RPC reply and checks supply and withdrawal recipients.
+- [solana-stake](https://github.com/aomi-labs/aomi-sdk/tree/d17cdef371a0bebc3ff3a80cf840d71560fbfdcb/examples/solana-stake) checks the fee payer and programs in an unsigned staking transaction, then stages Marinade instructions.
 
 ## Extend the main agent
 
@@ -226,7 +330,7 @@ audience = "public"
 and records the parent release number. To select a specific parent, use
 `aomi/main@<number>`. The child inherits the parent's packages and defaults.
 Use `packages` for packages that stay on, `defaults` for packages a person
-can turn off, and `exclude` to remove matches. See the [complete agent project](https://github.com/aomi-labs/aomi-sdk/tree/6a5c4a266ac11063b3d24e39405cf42fdbac5597/examples/agent-project).
+can turn off, and `exclude` to remove matches. See the [complete agent project](https://github.com/aomi-labs/aomi-sdk/tree/d17cdef371a0bebc3ff3a80cf840d71560fbfdcb/examples/agent-project).
 
 ## Publish, promote and manage secrets
 
