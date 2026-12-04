@@ -14,13 +14,13 @@ Reference: https://claude.com/docs/directory/publish
 
 - Repository: https://github.com/aomi-labs/skills
 - Existing transaction plugin path: aomi-transact (version 0.14.2)
-- Existing build plugin path: aomi-build (version 0.1.1)
+- Legacy build listing: aomi-build (version 0.1.1). SDK 8 source: package-builder (version 0.2.0).
 - Combined bundle path, if migrating to a combined listing: plugins/aomi
 - Author: Aomi Labs
 - Homepage: https://aomi.dev
 - License: MIT
 
-Preserve each existing listing's source path when updating its version. The
+Use the package-builder source path for the SDK 8 builder listing. The
 transaction plugin and combined bundle include `.mcp.json` and remote MCP
 references in their manifests; include these files in review.
 

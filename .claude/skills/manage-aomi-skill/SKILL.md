@@ -13,9 +13,9 @@ compatible-with: claude-code
 allowed-tools: "Bash(./aomi-skill-manager.sh:*, git:*, python3:*, curl:*), Read, Edit, Grep"
 permissions:
   files:
-    read: [_registry.yaml, aomi-transact/SKILL.md, aomi-build/SKILL.md, distribution/, .worktrees/]
+    read: [_registry.yaml, aomi-transact/SKILL.md, package-builder/SKILL.md, distribution/, .worktrees/]
     write: [_registry.yaml, distribution/]
-    deny_write: [aomi-transact/SKILL.md, aomi-build/SKILL.md]
+    deny_write: [aomi-transact/SKILL.md, package-builder/SKILL.md]
   shell: [./aomi-skill-manager.sh, git, python3, curl]
   network:
     allow:
@@ -38,7 +38,7 @@ requires:
 
 ## Overview
 
-Manages distribution of `aomi-transact` and `aomi-build` across 14 platforms.
+Manages distribution of `aomi-transact` and `package-builder` across 14 platforms.
 Three layers: (1) canonical SKILL.md files on `main`, (2) `_registry.yaml` as
 machine-readable status tracker, (3) `./aomi-skill-manager.sh` CLI.
 
@@ -142,7 +142,7 @@ result cards).
 ```bash
 ./aomi-skill-manager.sh publish clawhub aomi-transact --dry-run   # preview
 ./aomi-skill-manager.sh publish clawhub aomi-transact             # do it
-./aomi-skill-manager.sh publish clawhub aomi-build
+./aomi-skill-manager.sh publish clawhub package-builder
 ```
 Reads `publish_paths.<slug>` and the platform's `cli:` from the registry,
 coerces the SKILL.md frontmatter `version:` to semver (`0.10` → `0.10.0`),
@@ -195,6 +195,6 @@ real 404 when the slug is unregistered.
 ## Safety Justification
 
 Reads and writes `_registry.yaml` and `distribution/`. Does not modify canonical
-`aomi-transact/SKILL.md` or `aomi-build/SKILL.md` (deny_write). Shell restricted to
+`aomi-transact/SKILL.md` or `package-builder/SKILL.md` (deny_write). Shell restricted to
 `./aomi-skill-manager.sh`, `git`, `python3`, `curl`. Network restricted to the
 seven platform hosts the `check` command verifies (GET-only via curl). Risk tier: L1.

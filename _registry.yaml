@@ -4,8 +4,8 @@ skills:
     canonical: aomi-transact/SKILL.md
     version: 0.14.2
     risk_tier: L2
-  aomi-build:
-    canonical: aomi-build/SKILL.md
+  package-builder:
+    canonical: package-builder/SKILL.md
     version: 0.2.0
     risk_tier: L1
   plugin-aomi:
@@ -120,7 +120,7 @@ platforms:
     re_grade_pr: https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/727
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: merged
     submitted: '2026-05-06'
     grades:
@@ -182,7 +182,7 @@ platforms:
       aomi-build: https://lobehub.com/skills/aomi-labs-aomi-aomi-build
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: live
     last_synced: '2026-05-14'
     last_checked: '2026-11-13'
@@ -204,7 +204,7 @@ platforms:
     url: https://skillsmp.com/?q=aomi
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: unverified
     notes: Current listing check reaches security verification. Index presence and content freshness cannot be established;
       previous not-indexed status was not re-confirmed.
@@ -242,7 +242,7 @@ platforms:
     skills:
     - plugin-aomi
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: live
     submitted: '2026-05-08'
     submissions:
@@ -276,10 +276,10 @@ platforms:
     cli: clawhub
     publish_paths:
       aomi-transact: plugins/aomi/skills/transact
-      aomi-build: plugins/aomi/skills/build
+      package-builder: plugins/aomi/skills/package-builder
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: live
     last_checked: '2026-11-27'
     published:
@@ -326,7 +326,7 @@ platforms:
     pr: https://github.com/ComposioHQ/awesome-claude-skills/pull/856
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: open
     submitted: '2026-05-16'
     reopened_at: '2026-05-18'
@@ -343,7 +343,7 @@ platforms:
     pr: https://github.com/BehiSecc/awesome-claude-skills/pull/309
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: closed
     submitted: '2026-05-16'
     health_check:
@@ -358,7 +358,7 @@ platforms:
     pr: https://github.com/sodofi/awesome-onchain-agents/pull/40
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: open
     submitted: '2026-05-16'
     health_check:
@@ -373,7 +373,7 @@ platforms:
     description: agensi.io — aomi-build pending manual upload (zip at /tmp/aomi-build-agensi.zip)
     path: distribution/agensi/
     skills:
-    - aomi-build
+    - package-builder
     status: ready-to-submit
     notes: '[2026-05-16] zip prepared from aomi-build/, 49K. agensi has no public submission API — upload via web UI.'
     health_check:
@@ -386,7 +386,7 @@ platforms:
     url: https://skills.sh/aomi-labs/skills/aomi-transact
     skills:
     - aomi-transact
-    - aomi-build
+    - package-builder
     status: live
     last_checked: '2026-11-27'
     notes: Live page still displays @aomi-labs/client v0.6.0. Reindex requested in issue 2752; documented API has no owner

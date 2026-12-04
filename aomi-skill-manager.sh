@@ -5,7 +5,7 @@ set -euo pipefail
 
 REGISTRY="_registry.yaml"
 WORKTREES_DIR=".worktrees"
-SKILL_FILES=("aomi-transact/SKILL.md" "aomi-build/SKILL.md")
+SKILL_FILES=("aomi-transact/SKILL.md" "package-builder/SKILL.md")
 
 RED='\033[0;31m'; YEL='\033[0;33m'; GRN='\033[0;32m'
 CYN='\033[0;36m'; DIM='\033[2m'; BOLD='\033[1m'; NC='\033[0m'

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Aomi Build"
-  short_description: "Points to package-builder for Aomi packages"
-  default_prompt: "Use $aomi-build to find and follow package-builder, then build, test and publish this Aomi package with the aomi build CLI."

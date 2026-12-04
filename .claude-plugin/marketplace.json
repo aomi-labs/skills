@@ -6,7 +6,7 @@
     "email": "info@aomi.dev"
   },
   "metadata": {
-    "description": "Agent Skills for Aomi \u2014 open-source AI infrastructure for automating crypto. The `aomi` plugin bundle ships two skills: `aomi-transact` (drive the Aomi CLI from natural-language prompts: chat, simulate, sign on-chain transactions with account-abstraction-aware execution) and `aomi-build` (a pointer to `package-builder` in aomi-labs/aomi-sdk for building Aomi packages and agents).",
+    "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
     "homepage": "https://github.com/aomi-labs/skills",
     "pluginRoot": "."
   },
@@ -14,7 +14,7 @@
     {
       "name": "aomi",
       "source": "./plugins/aomi",
-      "description": "Aomi for AI agents \u2014 drive the Aomi CLI from natural-language prompts (chat, simulate, sign on-chain transactions with account-abstraction-aware execution) and build Aomi packages and agents. Bundle ships two skills: aomi-transact (run on-chain across 40+ DeFi/perps/CEX/social apps on EVM mainnets and L2s) and aomi-build (a pointer to package-builder in aomi-labs/aomi-sdk, which builds, tests and publishes packages with the aomi build CLI).",
+      "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
       "category": "AI Agents",
       "homepage": "https://github.com/aomi-labs/skills/tree/main/plugins/aomi"
     }

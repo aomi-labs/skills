@@ -28,7 +28,7 @@ runtime-dependent; do not assume every non-self recipient is blocked or that a
 warning can always be acknowledged. Surface a guard failure with the affected
 field and approved intent. Correct genuine construction errors and obtain a
 fresh reviewed simulation. Keep intentional external recipients explicit, and
-never reword the prompt or switch apps to get past a guard.
+never reword the prompt or switch packages to get past a guard.
 
 Zero-address or burn-address destinations are never a typo to retry through;
 stop and confirm the address. A source bridge transaction and its recipient

@@ -80,7 +80,7 @@ receipt, output token and spendable balance separately.
 
 Use an existing authorized signer for execution. Changing credentials is a
 separate, explicitly requested setup action. CLI wallet setup persists local
-signing material in private state; secret ingestion transmits supplied app
-credentials to the backend and stores returned handles locally. Explain that
+signing material in private state; secret ingestion transmits supplied package
+secrets to the backend and stores returned handles locally. Explain that
 storage/transmission boundary before setup. Keep values opaque: report only
 address, credential name/presence or handle name, never values or signed bytes.

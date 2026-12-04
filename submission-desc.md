@@ -15,7 +15,7 @@ Use these fields for every listing update, regardless of description length:
 - Agent MCP: `https://mcp.aomi.dev/`
 - Pipeline MCP: `https://mcp.aomi.dev/pipeline`
 - CLI installation: `npm install -g @aomi-labs/cli@latest`
-- Transaction skill/plugin version: `0.14.2`; build skill: `0.1.1`
+- Transaction skill/plugin version: `0.14.2`; package-builder source: `0.2.0`
 
 The plugin includes remote MCP servers through `.mcp.json`. Do not describe it
 as CLI-only or say it has no MCP server. Each resource needs its own OAuth grant;
@@ -28,8 +28,7 @@ Current concise listing copy:
 
 > Use Aomi through the CLI or hosted MCP to prepare EVM transactions, review
 > returned Commit artifacts and simulations, and hand off authorized execution
-> to the user's signer. The bundle also includes aomi-build for scaffolding Rust
-> integrations from API specifications.
+> to the user's signer. The bundle also includes package-builder for building and testing SDK 8 packages and agents.
 
 The longer descriptions below provide product background; use the connection
 fields and current transaction flow above when refreshing older submissions.
@@ -62,7 +61,7 @@ For catalog cards where space is tight.
 
 For the bundle (combining transact + build):
 
-> Aomi for AI agents — drive natural-language EVM transactions (transact) and scaffold new Aomi apps from API specs (build). Non-custodial, fork-simulated, 40+ protocol apps.
+> Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.
 
 ### Tier 2 — Short (≤ 700 chars)
 
@@ -72,13 +71,13 @@ For `plugin.json` description, `marketplace.json` catalog entries, ccpi marketpl
 
 > The Aomi CLI drives an Aomi runtime that reads and writes EVM chain state: stages calldata, simulates as a batch on a forked chain, and returns wallet requests for the user to sign. Works on any EVM contract via low-level primitives — ABI encoding (encode_and_call), fork-batch simulation (simulate_batch), staged-tx queueing (stage_tx), and wallet handoff with EIP-712 (commit_tx, commit_eip712) — including multi-step swap-approve-execute routing. Ships with 40+ tuned protocol apps (Polymarket, 1inch, Dune, GMX, Binance, Hyperliquid, Kaito, …), each loaded dynamically and tuned to the vendor's full API. Every action simulates first, batches when possible, and is signed by the end-user wallet.
 
-**aomi-build (short):**
+**package-builder (short):**
 
-> Build new Aomi apps and plugins from API docs, OpenAPI/Swagger specs, SDK docs, runtime interfaces, or product requirements. Aomi-build scaffolds production-ready Rust SDK crates (lib.rs, client.rs, tool.rs) with tool schemas, preambles, host-interop flows, and validation steps — turning a vendor's full API surface into AI-agent-callable tools. Same runtime that aomi-transact drives.
+> Build and test Aomi SDK 8 packages, extend aomi/main with an agent, and manage releases with the npm aomi build CLI.
 
 **aomi bundle (short):**
 
-> Aomi for AI agents — drive the Aomi CLI from natural-language prompts (chat, simulate, sign on-chain transactions with account-abstraction-first execution) and scaffold new Aomi apps from API specs. Bundle ships two skills: aomi-transact (run on-chain across 40+ DeFi/perps/CEX/social apps on EVM mainnets and L2s) and aomi-build (scaffold Rust SDK crates from OpenAPI/Swagger specs).
+> Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.
 
 ### Tier 3 — Long (≤ 1024 chars per agentskills.io spec)
 
@@ -92,13 +91,9 @@ For `SKILL.md` frontmatter descriptions where agents make trigger decisions, and
 >
 > The Aomi CLI drives a runtime that reads and writes EVM chain state: stages calldata, fork-simulates as a batch, returns wallet requests for the user to sign. Works on any EVM contract via low-level primitives — encode_and_call, simulate_batch, stage_tx, commit_tx, commit_eip712 — including multi-step swap-approve-execute routing. Ships with 40+ tuned protocol apps. Keys never leave the user.
 
-**aomi-build (long):**
+**package-builder (long):**
 
-> Build new Aomi apps and plugins from API docs, OpenAPI/Swagger specs, SDK docs, runtime interfaces, or product requirements. Aomi-build scaffolds production-ready Rust SDK crates that turn a vendor's full API surface into AI-agent-callable tools — generated as lib.rs, client.rs, and tool.rs with tool schemas, preambles, host-interop flows, and validation steps.
->
-> Trigger when the user wants to scaffold a new Aomi app from an OpenAPI/Swagger spec, wrap a REST API as agent-callable tools, port an existing SDK to Aomi, generate a tool surface from product requirements, or extend an Aomi runtime with new integrations. Prefers real product integrations over docs-only helpers whenever a callable surface exists.
->
-> Output crates support sync HTTP, async tools (cancellation-safe via DynAsyncSink), proxy-unwrap (EIP-1967), and host-interop flows that route quote → approval → swap as multi-step transactions. Same runtime that aomi-transact drives.
+> Build and test Aomi SDK 8 packages, extend aomi/main with an agent, and manage releases with the npm aomi build CLI. Use it to scaffold a text-only or Rust package, add an ABI or IDL, implement a tool, run native and sandbox fixtures, or promote a release with a builder key.
 
 ---
 
@@ -128,14 +123,14 @@ Aomi Labs builds native harness around blockchains functioning like Claude Code 
 | Surface | Tier | Notes |
 |---|---|---|
 | `plugins/aomi/.codex-plugin/plugin.json` `description:` | **Short** (bundle) | OpenAI Codex plugin loader reads this |
-| Legacy `aomi-{transact,build}/.codex-plugin/plugin.json` | **Short** (per skill) | Mirror until legacy dirs are removed |
+| Legacy `{aomi-transact,package-builder}/.codex-plugin/plugin.json` | **Short** (per skill) | Mirror until legacy dirs are removed |
 | `plugins/aomi/skills/transact/SKILL.md` frontmatter `description:` | **Long** (transact) | Agent triggers fire on this |
-| `plugins/aomi/skills/build/SKILL.md` frontmatter `description:` | **Long** (build) | Same |
+| `plugins/aomi/skills/package-builder/SKILL.md` frontmatter `description:` | **Long** (build) | Same |
 | Legacy `aomi-transact/SKILL.md` frontmatter | **Long** (transact) | Mirror until legacy dirs are removed |
-| Legacy `aomi-build/SKILL.md` frontmatter | **Long** (build) | Same |
+| Legacy `package-builder/SKILL.md` frontmatter | **Long** (build) | Same |
 | `plugins/aomi/.claude-plugin/plugin.json` `description:` | **Short** (bundle) | Anthropic git-subdir loader reads this |
 | `aomi-transact/.claude-plugin/plugin.json` (legacy) | **Short** (transact) | |
-| `aomi-build/.claude-plugin/plugin.json` (legacy) | **Short** (build) | |
+| `package-builder/.claude-plugin/plugin.json` (legacy) | **Short** (build) | |
 | Self-hosted `.claude-plugin/marketplace.json` `plugins[].description` | **Short** (bundle) | One entry, points at `./plugins/aomi` |
 | Anthropic `claude-plugins-official` form `description` | **Short** (bundle) | Catalog tooltip; brief is better. Realistic landing tier: `claude-plugins-community` (~1,920 plugins). Form: platform.claude.com/plugins/submit |
 | Anthropic form "Notes for reviewer" | **Long** (bundle) + scanner summary | Full SEO + risk story |
@@ -159,12 +154,12 @@ When the pitch shifts (e.g. count goes from 40+ to 60+, new chain added, new fla
 
 1. Edit this file first — update the relevant Tier paragraphs.
 2. Fan out via:
-   - Edit `plugins/aomi/skills/{transact,build}/SKILL.md` frontmatter
-   - Edit `aomi-transact/SKILL.md` and `aomi-build/SKILL.md` frontmatter (legacy mirror)
+   - Edit `plugins/aomi/skills/{transact,package-builder}/SKILL.md` frontmatter
+   - Edit `aomi-transact/SKILL.md` and `package-builder/SKILL.md` frontmatter (legacy mirror)
    - Edit `plugins/aomi/.claude-plugin/plugin.json` description
-   - Edit `aomi-transact/.claude-plugin/plugin.json` and `aomi-build/.claude-plugin/plugin.json` descriptions (legacy)
+   - Edit `aomi-transact/.claude-plugin/plugin.json` and `package-builder/.claude-plugin/plugin.json` descriptions (legacy)
    - Edit `.claude-plugin/marketplace.json` plugin entry
-   - Edit `plugins/aomi/README.md`, `aomi-transact/README.md`, `aomi-build/README.md`, top-level `README.md` (sync About)
+   - Edit `plugins/aomi/README.md`, `aomi-transact/README.md`, `package-builder/README.md`, top-level `README.md` (sync About)
    - Edit `distribution/anthropic/submission-notes.md` (form values)
 3. Follow the current venue routes in `distribution.md` and `_registry.yaml`.
    Do not push to historical merged or closed submissions; use the current

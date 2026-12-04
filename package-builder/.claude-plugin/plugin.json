@@ -1,0 +1,22 @@
+{
+  "name": "package-builder",
+  "description": "Build and test Aomi SDK 8 packages, extend aomi/main with an agent, and manage releases with the npm aomi build CLI.",
+  "version": "0.2.0",
+  "author": {
+    "name": "aomi-labs",
+    "url": "https://aomi.dev"
+  },
+  "homepage": "https://github.com/aomi-labs/skills/tree/main/package-builder",
+  "repository": "https://github.com/aomi-labs/skills",
+  "license": "MIT",
+  "keywords": [
+    "aomi",
+    "sdk",
+    "packages",
+    "agents",
+    "rust",
+    "evm",
+    "solana",
+    "fixtures"
+  ]
+}

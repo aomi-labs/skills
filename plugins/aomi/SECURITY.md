@@ -9,18 +9,13 @@ The `aomi` plugin bundle ships two skills with materially different risk profile
 | Skill | Risk tier | Sandbox | Network surface | Shell surface |
 |-------|-----------|---------|-----------------|---------------|
 | [`aomi-transact`](skills/transact/SKILL.md) | **L2** (signs/broadcasts) | Forked-chain simulation gate before every signing | `aomi.chat` only (allowlist) | `aomi`, `npx @aomi-labs/cli@0.1.2` |
-| [`aomi-build`](skills/build/SKILL.md) | **L1** (low — pointer to `package-builder`; the loop writes project files, no funds) | `aomi build test` runs fixtures in the local sandbox | `aomi.build` only, via `aomi build publish` with the user's builder key | `aomi`, `cargo`, `rustup` |
+| [`package-builder`](skills/package-builder/SKILL.md) | **L1** | Native fixture tests and compiled components in the local sandbox | Registry lookup and authenticated Build operations | `aomi`, `cargo` |
 
-Both skills have full per-control walkthroughs against AST01–AST10 in their respective SECURITY.md files in this repo:
-
-- [`aomi-transact/SECURITY.md`](https://github.com/aomi-labs/skills/blob/main/aomi-transact/SECURITY.md) (when the bundle is what's distributed, this lives at `aomi/skills/transact/SECURITY.md` — see "Migration" below)
-- [`aomi-build/SECURITY.md`](https://github.com/aomi-labs/skills/blob/main/aomi-build/SECURITY.md)
-
-For a high-leverage review, start with **`aomi-transact`** — that's where the signing risk lives.
+See [transaction security](skills/transact/SECURITY.md) for signing controls and [builder security](skills/package-builder/SECURITY.md) for dependency builds, keys and releases.
 
 ## Captured scanner reports
 
-| Scanner | `aomi-transact` | `aomi-build` |
+| Scanner | `aomi-transact` | Legacy `aomi-build` scan |
 |---------|----------------|--------------|
 | [Cisco AI Defense skill-scanner](https://github.com/cisco-ai-defense/skill-scanner) | **PASS** (0 findings) | **PASS** (0 findings, SAFE) |
 | [pors/skill-audit](https://github.com/pors/skill-audit) | **PASS** (0 errors / 4 doc-pattern WARNs) | **PASS** (0 errors / 2 doc-pattern WARNs) |
@@ -39,10 +34,6 @@ These apply across every skill in the bundle:
 - **No echoing credential values.** Confirmation is by handle name or derived address only, never by repeating the value.
 - **No system-prompt manipulation.** The bundle does not attempt to override agent behavior or inject instructions into the agent's identity files (`SOUL.md`, `MEMORY.md`, `AGENTS.md` are in every skill's `permissions.files.deny_write`).
 - **No drain-vector bypass.** When the agent rejects calldata where `recipient`/`onBehalfOf`/`mintRecipient` ≠ `msg.sender`, `aomi-transact` surfaces the block to the user rather than reformulating the prompt. See [`skills/transact/references/drain-vectors.md`](skills/transact/references/drain-vectors.md).
-
-## Migration note
-
-This SECURITY.md is the bundle-level summary. The two skills also ship per-skill SECURITY.md files at `skills/transact/SECURITY.md` and `skills/build/SECURITY.md` once the bundle is fully wired (currently those live alongside the SKILL.mds at the legacy `aomi-transact/` and `aomi-build/` repo roots — kept there for backwards compatibility while consumers migrate).
 
 ## Reporting issues
 
