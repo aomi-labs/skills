@@ -128,6 +128,6 @@ aomi secret add BINANCE_API_KEY=... BINANCE_API_SECRET=...
 
 **Trust-boundary warning**: `aomi secret add` transmits the credential value to the aomi backend and stores a handle locally. If the user prefers the value to stay entirely local, advise them to export it in their own shell environment instead and let the CLI read from there. See SKILL.md "Security" for the full rule.
 
-## Building a new app
+## Building a new package
 
-To add a new app from an OpenAPI spec or SDK docs, use the companion skill **aomi-build** in [aomi-labs/skills](https://github.com/aomi-labs/skills/tree/main/aomi-build). It scaffolds the Rust crate (`lib.rs`, `client.rs`, `tool.rs`), tool schemas, preambles, and host-interop flows.
+To add a protocol or API to Aomi, build a package (an aomi-sdk 8 WebAssembly component, or text-only skills with `[onchain]` contract facts) with the `aomi build` CLI (`@aomi-labs/cli@2.0.1`). The [`package-builder`](https://github.com/aomi-labs/aomi-sdk/tree/main/.agents/skills/package-builder) skill in aomi-labs/aomi-sdk walks through it; the `aomi-build` skill in [aomi-labs/skills](https://github.com/aomi-labs/skills/tree/main/aomi-build) now only points there.

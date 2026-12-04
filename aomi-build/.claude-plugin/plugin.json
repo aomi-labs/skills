@@ -1,6 +1,6 @@
 {
   "name": "aomi-build",
-  "description": "Build new Aomi apps and plugins from API docs, OpenAPI/Swagger specs, SDK docs, runtime interfaces, or product requirements. aomi-build scaffolds production-ready Rust SDK crates (lib.rs, client.rs, tool.rs) with tool schemas, preambles, host-interop flows, and validation steps \u2014 turning a vendor's full API surface into AI-agent-callable tools. Same runtime that aomi-transact drives.",
+  "description": "Retired pointer to package-builder (aomi-labs/aomi-sdk), the skill that builds, tests and publishes Aomi packages and agents (aomi-sdk 8 WebAssembly components or text-only) with the `aomi build` CLI.",
   "version": "0.10",
   "author": {
     "name": "aomi-labs",
@@ -11,12 +11,10 @@
   "license": "MIT",
   "keywords": [
     "aomi",
-    "sdk",
-    "scaffold",
-    "openapi",
-    "rust",
-    "code-generation",
-    "agent-tools",
+    "package",
+    "agent",
+    "wasm",
+    "aomi-sdk",
     "developer-tools"
   ]
 }

@@ -6,7 +6,7 @@ skills:
     risk_tier: L2
   aomi-build:
     canonical: aomi-build/SKILL.md
-    version: 0.1.1
+    version: 0.2.0
     risk_tier: L1
   plugin-aomi:
     canonical: plugins/aomi/.claude-plugin/plugin.json
