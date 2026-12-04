@@ -93,10 +93,10 @@ calls):
 
 ```toml
 [dependencies]
-aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "d17cdef371a0bebc3ff3a80cf840d71560fbfdcb", features = ["evm"] }
+aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "74efb13ee466f14015e687e5d9895fbf2578641c", features = ["evm"] }
 
 [dev-dependencies]
-aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "d17cdef371a0bebc3ff3a80cf840d71560fbfdcb", features = ["evm", "testing"] }
+aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "74efb13ee466f14015e687e5d9895fbf2578641c", features = ["evm", "testing"] }
 ```
 
 Implement the generated `Tool` and keep it in `aomi_sdk::package!(...)`.
@@ -305,8 +305,8 @@ per-transaction checks and any legs marked `host`, which need checks at
 publish or staging time. Run `aomi build test` from your own project root for
 the full suite. Use `aomi build pack --out dist` to keep checked bundles locally.
 
-- [evm-lend](https://github.com/aomi-labs/aomi-sdk/tree/d17cdef371a0bebc3ff3a80cf840d71560fbfdcb/examples/evm-lend) reads an Aave position on Base using a recorded RPC reply and checks supply and withdrawal recipients.
-- [solana-stake](https://github.com/aomi-labs/aomi-sdk/tree/d17cdef371a0bebc3ff3a80cf840d71560fbfdcb/examples/solana-stake) checks the fee payer and programs in an unsigned staking transaction, then stages Marinade instructions.
+- [evm-lend](https://github.com/aomi-labs/aomi-sdk/tree/74efb13ee466f14015e687e5d9895fbf2578641c/examples/evm-lend) reads an Aave position on Base using a recorded RPC reply and checks supply and withdrawal recipients.
+- [solana-stake](https://github.com/aomi-labs/aomi-sdk/tree/74efb13ee466f14015e687e5d9895fbf2578641c/examples/solana-stake) checks the fee payer and programs in an unsigned staking transaction, then stages Marinade instructions.
 
 ## Extend the main agent
 
@@ -330,7 +330,7 @@ audience = "public"
 and records the parent release number. To select a specific parent, use
 `aomi/main@<number>`. The child inherits the parent's packages and defaults.
 Use `packages` for packages that stay on, `defaults` for packages a person
-can turn off, and `exclude` to remove matches. See the [complete agent project](https://github.com/aomi-labs/aomi-sdk/tree/d17cdef371a0bebc3ff3a80cf840d71560fbfdcb/examples/agent-project).
+can turn off, and `exclude` to remove matches. See the [complete agent project](https://github.com/aomi-labs/aomi-sdk/tree/74efb13ee466f14015e687e5d9895fbf2578641c/examples/agent-project).
 
 ## Publish, promote and manage secrets
 
