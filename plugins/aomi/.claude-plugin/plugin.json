@@ -1,6 +1,6 @@
 {
   "name": "aomi",
-  "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
+  "description": "Use aomi-transact to review and execute authorized transactions. Use aomi-build to build, publish and try Aomi packages and agents.",
   "version": "0.14.2",
   "author": {
     "name": "Aomi Labs",

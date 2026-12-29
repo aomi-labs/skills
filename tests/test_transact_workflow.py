@@ -18,7 +18,7 @@ class TransactWorkflow(unittest.TestCase):
                 if path.is_file() and not any(part.startswith(".") for part in path.relative_to(directory).parts)
             }
 
-        for name, folder in (("aomi-transact", "transact"), ("package-builder", "package-builder")):
+        for name, folder in (("aomi-transact", "transact"), ("aomi-build", "aomi-build")):
             with self.subTest(skill=name):
                 canonical = ROOT / name
                 mirror = ROOT / "plugins/aomi/skills" / folder

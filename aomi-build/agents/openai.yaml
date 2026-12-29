@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aomi Build"
+  short_description: "Build, publish and try Aomi packages and agents"
+  default_prompt: "Use $aomi-build to create an Aomi package, test it and publish it."

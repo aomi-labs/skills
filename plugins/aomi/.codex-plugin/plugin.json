@@ -1,7 +1,7 @@
 {
   "name": "aomi",
   "version": "0.14.2",
-  "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
+  "description": "Use aomi-transact to review and execute authorized transactions. Use aomi-build to build, publish and try Aomi packages and agents.",
   "skills": "./skills/",
   "author": {
     "name": "Aomi Labs",
@@ -30,8 +30,8 @@
   ],
   "interface": {
     "display_name": "Aomi",
-    "short_description": "Use Aomi transactions and build SDK 8 packages.",
-    "default_prompt": "Use Aomi to review a transaction or build and test an SDK 8 package."
+    "short_description": "Use Aomi transactions and build Aomi packages.",
+    "default_prompt": "Use Aomi to review a transaction or build and publish an Aomi package."
   },
   "mcpServers": "./.mcp.json"
 }

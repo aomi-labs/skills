@@ -6,7 +6,7 @@
     "email": "info@aomi.dev"
   },
   "metadata": {
-    "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
+    "description": "Use aomi-transact to review and execute authorized transactions. Use aomi-build to build, publish and try Aomi packages and agents.",
     "homepage": "https://github.com/aomi-labs/skills",
     "pluginRoot": "."
   },
@@ -14,7 +14,7 @@
     {
       "name": "aomi",
       "source": "./plugins/aomi",
-      "description": "Use aomi-transact to review and execute authorized transactions. Use package-builder to build and test SDK 8 packages and agents.",
+      "description": "Use aomi-transact to review and execute authorized transactions. Use aomi-build to build, publish and try Aomi packages and agents.",
       "category": "AI Agents",
       "homepage": "https://github.com/aomi-labs/skills/tree/main/plugins/aomi"
     }
