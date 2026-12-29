@@ -42,7 +42,7 @@ The `aomi` plugin (skills: `aomi-transact`, `aomi-build`) is defined by [`.codex
 
 ## Prerequisites
 
-For aomi-build, install the npm CLI and run `aomi build skill`.
+For aomi-build, install the npm CLI and run `aomi build guide`.
 
 The transaction skill targets the standalone `@aomi-labs/cli` Commit interface.
 Before installing or upgrading, follow its [availability and capability gate](aomi-transact/references/commands.md#availability).

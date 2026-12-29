@@ -25,7 +25,7 @@ The guide ships with the Aomi CLI, so it always matches the commands you have.
 
 ```sh
 npm install -g @aomi-labs/cli
-aomi build skill
+aomi build guide
 ```
 
 Read what the second command prints and follow it from start to finish. If the

@@ -50,7 +50,7 @@ cp -r skills/plugins/aomi ~/.claude/skills/
 npm install -g @aomi-labs/cli@latest      # CLI 0.2.0 or newer
 ```
 
-`aomi-build` uses the same CLI; `aomi build skill` lists what a package with Rust tools needs.
+`aomi-build` uses the same CLI; `aomi build guide` lists what a package with Rust tools needs.
 
 ## Usage
 
