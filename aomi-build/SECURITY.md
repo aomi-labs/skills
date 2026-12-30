@@ -1,4 +1,4 @@
-# Package builder security
+# Aomi build security
 
 Local scaffolding writes the project manifest, package sources and generated
 files. Rust builds run dependency build scripts. Fixtures run with recorded

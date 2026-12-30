@@ -2,14 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Works with Claude Code · Cursor · Gemini · Codex · Copilot](https://img.shields.io/badge/Works%20with-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20Codex%20%C2%B7%20Copilot-6E56CF)
 
-> Aomi for AI agents — drive on-chain action and build SDK 8 packages and agents through natural-language prompts. Works with Claude Code, Cursor, Gemini CLI, OpenAI Codex, VS Code Copilot, and any [Agent Skills](https://agentskills.io)–compatible AI tool.
+> Aomi for AI agents — drive on-chain action and build packages and agents through natural-language prompts. Works with Claude Code, Cursor, Gemini CLI, OpenAI Codex, VS Code Copilot, and any [Agent Skills](https://agentskills.io)–compatible AI tool.
 
 ## What's in this bundle
 
 | Skill | Purpose | Risk tier | Audience |
 |-------|---------|-----------|----------|
 | [`aomi-transact`](skills/transact/SKILL.md) | Drive the Aomi CLI to chat, simulate, and sign on-chain transactions with account-abstraction-first execution. Wraps swaps, lending, bridges, staking, perps, and CEX read across integrated EVM protocols, with Solana sign-only support where unsigned transactions are returned. | **L2** (signs/broadcasts) | End-user / power-user |
-| [`package-builder`](skills/package-builder/SKILL.md) | Build SDK 8 packages, run fixtures and release packages and agents. | **L1** | Developer |
+| [`aomi-build`](skills/aomi-build/SKILL.md) | Build, publish and try packages and agents. | **L1** | Developer |
 
 The two skills are different audiences and different risk profiles. Bundling means the agent loads only the skill whose description triggers match — there is no token bloat for installing both.
 
@@ -50,7 +50,7 @@ cp -r skills/plugins/aomi ~/.claude/skills/
 npm install -g @aomi-labs/cli@latest      # CLI 0.2.0 or newer
 ```
 
-See [package-builder prerequisites](skills/package-builder/SKILL.md#start-a-project) for the npm CLI and Rust target.
+`aomi-build` uses the same CLI; `aomi build guide` lists what a package with Rust tools needs.
 
 ## Usage
 
@@ -62,14 +62,14 @@ Once installed, ask your agent in natural language. The agent picks the right sk
 - *"Stake 0.01 ETH with Lido."*
 - *"Bridge 50 USDC from Ethereum to Base via CCTP."*
 
-**Triggers `package-builder`:**
+**Triggers `aomi-build`:**
 
 - "Add an Aave position tool and test it on Base with recorded reads."
 - "Create an agent that extends aomi/main with my package."
 
 ## Security posture
 
-`aomi-transact` ships with a complete [OWASP AST03 (Over-Privileged Skills)](https://owasp.org/www-project-agentic-skills-top-10/ast03) permission manifest in its frontmatter — `risk_tier: L2`, `permissions.{files,network,shell,tools}` declarations. The [builder security notes](skills/package-builder/SECURITY.md) cover build scripts, publisher credentials and release operations.
+`aomi-transact` ships with a complete [OWASP AST03 (Over-Privileged Skills)](https://owasp.org/www-project-agentic-skills-top-10/ast03) permission manifest in its frontmatter — `risk_tier: L2`, `permissions.{files,network,shell,tools}` declarations. The [builder security notes](skills/aomi-build/SECURITY.md) cover build scripts, publisher credentials and release operations.
 
 The bundle has been scanned by four independent tools: Cisco AI Defense skill-scanner, pors/skill-audit, NMitchem/SkillScan, and Snyk agent-scan. Captured reports live at [`.scanner-reports/`](https://github.com/aomi-labs/skills/tree/main/.scanner-reports) in the repo root. Per-skill OWASP AST01–AST10 walkthroughs are in [`SECURITY.md`](SECURITY.md).
 

@@ -17,4 +17,4 @@ in the context of a particular agent, use
 `aomi library show <publisher/name> --agent <publisher/agent> --instructions`.
 To ask that agent a question, use `aomi chat --agent <publisher/agent> "Which lending packages can I use?"`.
 
-For a new integration, use the [package-builder coding-assistant skill](https://github.com/aomi-labs/skills/tree/main/package-builder).
+For a new integration, use the [aomi-build coding-assistant skill](https://github.com/aomi-labs/skills/tree/main/aomi-build).

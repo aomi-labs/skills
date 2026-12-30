@@ -9,9 +9,9 @@ The `aomi` plugin bundle ships two skills with materially different risk profile
 | Skill | Risk tier | Sandbox | Network surface | Shell surface |
 |-------|-----------|---------|-----------------|---------------|
 | [`aomi-transact`](skills/transact/SKILL.md) | **L2** (signs/broadcasts) | Forked-chain simulation gate before every signing | `aomi.chat` only (allowlist) | `aomi`, `npx @aomi-labs/cli@0.1.2` |
-| [`package-builder`](skills/package-builder/SKILL.md) | **L1** | Native fixture tests and compiled components in the local sandbox | Registry lookup and authenticated Build operations | `aomi`, `cargo` |
+| [`aomi-build`](skills/aomi-build/SKILL.md) | **L1** | Native fixture tests and compiled components in the local sandbox | Registry lookup and authenticated Build operations | `aomi`, `cargo` |
 
-See [transaction security](skills/transact/SECURITY.md) for signing controls and [builder security](skills/package-builder/SECURITY.md) for dependency builds, keys and releases.
+See [transaction security](skills/transact/SECURITY.md) for signing controls and [builder security](skills/aomi-build/SECURITY.md) for dependency builds, keys and releases.
 
 ## Captured scanner reports
 

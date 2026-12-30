@@ -6,19 +6,19 @@
 
 ## What are Aomi Skills?
 
-Aomi Skills are drop-in Agent Skills that let any Agent Skills–compatible AI tool — Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others — interact with Aomi, open-source AI infrastructure for automating crypto. The `package-builder` skill builds and tests SDK 8 packages and agents with the npm `aomi build` CLI. The `aomi-transact` skill drives the Aomi CLI through natural language — querying prices and balances, simulating transactions, and signing and broadcasting on-chain swaps and transfers.
+Aomi Skills are drop-in Agent Skills that let any Agent Skills–compatible AI tool — Claude Code, Cursor, Gemini CLI, VS Code Copilot, and others — interact with Aomi, open-source AI infrastructure for automating crypto. The `aomi-build` skill builds, publishes and tries packages and agents with the npm `aomi build` CLI. The `aomi-transact` skill drives the Aomi CLI through natural language — querying prices and balances, simulating transactions, and signing and broadcasting on-chain swaps and transfers.
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
-| [package-builder](package-builder/SKILL.md) | Build packages, run fixtures and release agents extending `aomi/main` |
+| [aomi-build](aomi-build/SKILL.md) | Build, publish and try packages and agents |
 | [aomi-transact](aomi-transact/SKILL.md) | Build and execute EVM transactions through a conversational AI agent via the `aomi` CLI |
 
 ## Use Cases
 
 - **Automate transactions from your AI coding assistant** — ask Claude Code, Cursor, or Gemini CLI to swap, send, stake, or sign EIP-712 payloads via the `aomi` CLI.
-- **Add a protocol to Aomi** — use `package-builder` to import an ABI or IDL, add a tool and test it against recorded fixtures.
+- **Add a protocol to Aomi** — use `aomi-build` to import an ABI or IDL, add a tool and test it against recorded fixtures.
 - **Explore on-chain state without a dashboard** — query balances, prices, routes, and quotes right from your AI assistant.
 - **Orchestrate multi-step DeFi flows with batch simulation** — simulate approve → swap or bridge → settle sequences before signing, catching reverts before they cost gas.
 
@@ -38,11 +38,11 @@ Add this repo as a Codex plugin marketplace, then install the `aomi` bundle:
 codex plugin marketplace add aomi-labs/skills
 ```
 
-The `aomi` plugin (skills: `aomi-transact`, `package-builder`) is defined by [`.codex-plugin/plugin.json`](plugins/aomi/.codex-plugin/plugin.json) and exposed through [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+The `aomi` plugin (skills: `aomi-transact`, `aomi-build`) is defined by [`.codex-plugin/plugin.json`](plugins/aomi/.codex-plugin/plugin.json) and exposed through [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
 
 ## Prerequisites
 
-For package-builder, use the SDK 8 toolchain described in its [setup instructions](package-builder/SKILL.md#start-a-project).
+For aomi-build, install the npm CLI and run `aomi build guide`.
 
 The transaction skill targets the standalone `@aomi-labs/cli` Commit interface.
 Before installing or upgrading, follow its [availability and capability gate](aomi-transact/references/commands.md#availability).
